@@ -88,3 +88,31 @@ resource "openstack_networking_secgroup_rule_v2" "beige_service" {
   security_group_id = module.vm[each.key].security_group_id
   description       = "Allow Beige service TCP ports from anywhere"
 }
+
+resource "openstack_networking_secgroup_rule_v2" "http" {
+  for_each = { for name, cloud in local.clouds : name => cloud if cloud.enabled }
+  provider = openstack.by_cloud[each.key]
+
+  direction         = "ingress"
+  ethertype         = "IPv4"
+  protocol          = "tcp"
+  port_range_min    = 80
+  port_range_max    = 80
+  remote_ip_prefix  = "0.0.0.0/0"
+  security_group_id = module.vm[each.key].security_group_id
+  description       = "Allow HTTP from anywhere"
+}
+
+resource "openstack_networking_secgroup_rule_v2" "https" {
+  for_each = { for name, cloud in local.clouds : name => cloud if cloud.enabled }
+  provider = openstack.by_cloud[each.key]
+
+  direction         = "ingress"
+  ethertype         = "IPv4"
+  protocol          = "tcp"
+  port_range_min    = 443
+  port_range_max    = 443
+  remote_ip_prefix  = "0.0.0.0/0"
+  security_group_id = module.vm[each.key].security_group_id
+  description       = "Allow HTTPS from anywhere"
+}
