@@ -1,0 +1,29 @@
+# Copy this file to clouds.auto.tfvars. Each enabled entry deploys one VM.
+# Keep each name stable: it identifies the VM in OpenTofu state.
+clouds = [
+  {
+    name         = "primary"
+    cloud        = "RAL" # clouds.yaml entry
+    image_name   = "ubuntu-noble-24.04-nogui"
+    flavour      = "l3.nano"
+    network      = "UKSRC-Network"
+    subnet_cidr  = "192.168.64.0/22"
+    fixed_ip     = "192.168.67.107"
+    floating_ip  = "130.246.80.179"
+  },
+  {
+    name         = "secondary"
+    cloud        = "ska-src-cambridge" # clouds.yaml entry
+    image_name   = "Ubuntu-Noble-24.04-20250313"
+    flavour      = "vm.ska.cpu.general.v2.quarter"
+    network      = "uksrc-ska-network"
+    subnet_cidr  = "192.168.100.0/24"
+    fixed_ip     = "192.168.100.100"
+    floating_ip  = "128.232.226.176"
+    # Set true when running OpenTofu outside this cloud's internal network.
+    ansible_use_floating_ip = true
+  },
+]
+
+# To remove a deployed VM, first set enabled = false on its entry and apply.
+# Remove the entry only after the VM and its associated resources are gone.

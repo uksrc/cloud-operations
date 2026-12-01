@@ -19,7 +19,7 @@ variable "primary_user_ssh_key" {
   type        = string
 }
 
-variable "network_cidr" {
+variable "subnet_cidr" {
   description = "CIDR of the internal network allowed to access the database"
   type        = string
   default     = "192.168.64.0/22"
@@ -63,7 +63,7 @@ data "openstack_networking_network_v2" "uksrc_network" {
 
 data "openstack_networking_subnet_v2" "uksrc_subnet" {
   network_id = data.openstack_networking_network_v2.uksrc_network.id
-  cidr       = var.network_cidr
+  cidr       = var.subnet_cidr
 }
 
 resource "openstack_networking_port_v2" "mango_port" {
@@ -129,5 +129,5 @@ output "instance_ip_address" {
 
 output "external_ip_address" {
   description = "External IP address of the Mango VM instance - i.e. on the internet"
-  value = openstack_networking_floatingip_associate_v2.mango_floating_ip_assoc.floating_ip
+  value       = openstack_networking_floatingip_associate_v2.mango_floating_ip_assoc.floating_ip
 }

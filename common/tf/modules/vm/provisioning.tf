@@ -10,6 +10,12 @@ variable "ansible_dir" {
   default     = null
 }
 
+variable "ansible_use_floating_ip" {
+  description = "Connect Ansible to the floating IP instead of the instance's internal IP"
+  type        = bool
+  default     = false
+}
+
 locals {
   ansible_dir        = abspath(var.ansible_dir != null ? var.ansible_dir : "${path.root}/../ansible")
   module_ansible_dir = abspath("${path.module}/ansible")
@@ -19,9 +25,9 @@ locals {
     VM_ANSIBLE_DIR        = local.ansible_dir
     VM_MODULE_ANSIBLE_DIR = local.module_ansible_dir
     VM_COMMON_ROLES_DIR   = local.common_roles_dir
-    VM_NETWORK_CIDR       = var.network_cidr
+    VM_SUBNET_CIDR        = var.subnet_cidr
     VM_PRIMARY_USER       = var.primary_user
-    VM_HOST_IP            = openstack_compute_instance_v2.vm.access_ip_v4
+    VM_HOST_IP            = var.ansible_use_floating_ip ? var.floating_ip : openstack_compute_instance_v2.vm.access_ip_v4
   }
 
   ansible_base_command = <<-EOT
@@ -29,7 +35,7 @@ locals {
     [ -f .env ] && source .env
     set +a
     export ANSIBLE_ROLES_PATH="$VM_COMMON_ROLES_DIR:$VM_ANSIBLE_DIR/roles$${ANSIBLE_ROLES_PATH:+:$ANSIBLE_ROLES_PATH}"
-    NETWORK_CIDR="$VM_NETWORK_CIDR" ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook \
+    SUBNET_CIDR="$VM_SUBNET_CIDR" ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook \
       -i "$VM_HOST_IP," \
       -u "$VM_PRIMARY_USER" \
     EOT
@@ -41,7 +47,7 @@ locals {
 }
 
 resource "null_resource" "system_update_provisioner" {
-  depends_on = [openstack_compute_instance_v2.vm]
+  depends_on = [openstack_compute_instance_v2.vm, openstack_networking_floatingip_associate_v2.vm_floating_ip_assoc]
 
   triggers = {
     host_instance_id = openstack_compute_instance_v2.vm.id

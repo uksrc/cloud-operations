@@ -19,7 +19,7 @@ variable "primary_user_ssh_key" {
   type        = string
 }
 
-variable "network_cidr" {
+variable "subnet_cidr" {
   description = "CIDR of the internal network allowed to access the database"
   type        = string
   default     = "192.168.64.0/22"
@@ -47,7 +47,7 @@ resource "openstack_networking_secgroup_rule_v2" "deployment_stack_ssh" {
   protocol          = "tcp"
   port_range_min    = 22
   port_range_max    = 22
-  remote_ip_prefix  = var.network_cidr
+  remote_ip_prefix  = var.subnet_cidr
   security_group_id = openstack_networking_secgroup_v2.deployment_stack_sg.id
   description       = "Allow SSH from internal network"
 }
@@ -58,7 +58,7 @@ data "openstack_networking_network_v2" "uksrc_network" {
 
 data "openstack_networking_subnet_v2" "uksrc_subnet" {
   network_id = data.openstack_networking_network_v2.uksrc_network.id
-  cidr       = var.network_cidr
+  cidr       = var.subnet_cidr
 }
 
 resource "openstack_networking_port_v2" "deployment_stack_port" {
