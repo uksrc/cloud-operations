@@ -6,7 +6,7 @@ locals {
         set -a
     [ -f .env ] && source .env
     set +a
-    NETWORK_CIDR='${var.network_cidr}' ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook \
+    SUBNET_CIDR='${var.subnet_cidr}' ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook \
       -i '${openstack_compute_instance_v2.mango_vm.access_ip_v4},' \
       -u ${local.primary_user} \
     EOT

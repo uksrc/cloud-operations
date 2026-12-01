@@ -1,7 +1,5 @@
-# Primary user configuration for the PostgreSQL VM
+# Primary user SSH key for the Beige VM
 # This user is created via cloud-init during VM boot and gets the OpenStack keypair attached
-
-primary_user = "ubuntu"
 
 primary_user_ssh_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC... ubuntu@example.com"
 

@@ -6,7 +6,7 @@ locals {
         set -a
     [ -f .env ] && source .env
     set +a
-    NETWORK_CIDR='${var.network_cidr}' ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook \
+    subnet_cidr='${var.subnet_cidr}' ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook \
       -i '${openstack_compute_instance_v2.postgres_vm.access_ip_v4},' \
       -u ${local.primary_user} \
     EOT
@@ -130,7 +130,7 @@ resource "null_resource" "backup_setup_provisioner" {
     host_instance_id = openstack_compute_instance_v2.postgres_vm.id
     playbook_hash    = filemd5("${path.module}/../ansible/setup_backups.yml")
     role_hash        = md5(join("", [for f in fileset("${path.module}/../ansible/roles/backup_database", "**") : filemd5("${path.module}/../ansible/roles/backup_database/${f}")]))
-    vars_hash        = md5(join("", [
+    vars_hash = md5(join("", [
       try(filemd5("${path.module}/../ansible/group_vars/all/backup.yml"), ""),
       try(filemd5("${path.module}/../ansible/.env"), "")
     ]))

@@ -1,3 +1,11 @@
+terraform {
+  required_providers {
+    openstack = {
+      source = "hashicorp/openstack"
+    }
+  }
+}
+
 # Inputs
 
 variable "deployment_name" {
@@ -23,8 +31,8 @@ variable "network" {
   default     = "UKSRC-Network"
 }
 
-variable "network_cidr" {
-  description = "CIDR of the internal network allowed to access the database"
+variable "subnet_cidr" {
+  description = "CIDR of the internal network allowed to access the VM"
   type        = string
   default     = "192.168.64.0/22"
 }
@@ -67,7 +75,7 @@ data "openstack_networking_network_v2" "uksrc_network" {
 
 data "openstack_networking_subnet_v2" "uksrc_subnet" {
   network_id = data.openstack_networking_network_v2.uksrc_network.id
-  cidr       = var.network_cidr
+  cidr       = var.subnet_cidr
 }
 
 # Resources
@@ -134,6 +142,11 @@ resource "openstack_networking_floatingip_associate_v2" "vm_floating_ip_assoc" {
 output "instance_id" {
   description = "Instance ID"
   value       = openstack_compute_instance_v2.vm.id
+}
+
+output "security_group_id" {
+  description = "ID of the VM's security group"
+  value       = openstack_networking_secgroup_v2.vm_security_group.id
 }
 
 output "primary_user" {
