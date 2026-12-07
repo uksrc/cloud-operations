@@ -7,7 +7,7 @@ on:
 
   push:
     branches:
-      - pog-209-harbor-backup
+      - harbor-configs
     paths:
       - 'harbor-configs/Dockerfile'
       - 'harbor-configs/backup-harbor.sh'

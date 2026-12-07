@@ -13,7 +13,7 @@ fi
 HARBOR_URL="${HARBOR_URL:-https://harbor.ral.uksrc.org}"
 HARBOR_USER="${HARBOR_USER:-admin}"
 GIT_REPO_URL="${GIT_REPO_URL:-git@github.com:uksrc/cloud-operations.git}"
-GIT_BRANCH="${GIT_BRANCH:-pog-209-harbor-backup}"
+GIT_BRANCH="${GIT_BRANCH:-harbor-configs}"
 
 # Configure Git to use the mounted SSH deploy key without interactive host prompts
 export GIT_SSH_COMMAND="ssh -i ${SSH_KEY_PATH} -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
