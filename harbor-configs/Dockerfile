@@ -2,7 +2,7 @@ FROM alpine:latest
 
 #Dependencies (including openssh-client for the SSH Deploy Key and ca-certificates for HTTPS Harbor)
 RUN apk upgrade --no-cache && \
-    apk add --no-cache git curl jq ca-certificates openssh-client
+    apk add --no-cache git curl jq ca-certificates openssh-client github-cli
 
 # Create non-root system user
 RUN adduser -D -u 10001 app
