@@ -1,13 +1,14 @@
 #!/bin/sh
 set -e
 
-# Fail immediately if required password or SSH key file are missing
+# Fail immediately if required password, GitHub token, or SSH key file are missing
 : "${HARBOR_PASSWORD:?Error: HARBOR_PASSWORD environment variable is not set}"
+: "${GH_TOKEN:?Error: GH_TOKEN environment variable is not set}"
 
 SSH_KEY_PATH="${SSH_KEY_PATH:-/etc/ssh-key/ssh-privatekey}"
 if [ ! -f "$SSH_KEY_PATH" ]; then
- echo "Error: SSH private key not found at $SSH_KEY_PATH"
- exit 1
+  echo "Error: SSH private key not found at $SSH_KEY_PATH"
+  exit 1
 fi
 
 HARBOR_URL="${HARBOR_URL:-https://harbor.ral.uksrc.org}"
@@ -71,10 +72,23 @@ curl -sf -u "${HARBOR_USER}:${HARBOR_PASSWORD}" \
 # Stage all files in harbor-configs/backups
 git add -f "$CONFIG_DIR"
 
-if git diff --staged --quiet; then
-  echo "No changes detected in harbor-configs/backups. Skipping commit."
-else
-  git commit -m "chore(harbor): update harbor config backup $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-  git push origin "$GIT_BRANCH"
-  echo "Changes committed and pushed to branch ${GIT_BRANCH} successfully."
+# Check if any file OTHER than harbor-systeminfo.json changed
+if git diff --staged --quiet -- "$CONFIG_DIR" ":!${CONFIG_DIR}/harbor-systeminfo.json"; then
+  echo "No non-systeminfo changes detected in ${CONFIG_DIR}. Skipping PR."
+  git reset --hard HEAD
+  exit 0
 fi
+
+# Create a PR branch and open a Pull Request into harbor-configs
+PR_BRANCH="harbor-backup-$(date -u +'%Y-%m-%d-%H%M%S')"
+git checkout -b "$PR_BRANCH"
+git commit -m "chore(harbor): update harbor config backup $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+git push origin "$PR_BRANCH"
+
+gh pr create \
+  --base "$GIT_BRANCH" \
+  --head "$PR_BRANCH" \
+  --title "Harbor Config Backup ($(date -u +'%Y-%m-%d'))" \
+  --body "Automated backup detected configuration changes outside of harbor-systeminfo.json."
+
+echo "Pull Request opened against ${GIT_BRANCH} from ${PR_BRANCH} successfully."
