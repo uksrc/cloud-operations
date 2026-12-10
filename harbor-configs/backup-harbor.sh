@@ -11,10 +11,10 @@ if [ ! -f "$SSH_KEY_PATH" ]; then
   exit 1
 fi
 
-HARBOR_URL="${HARBOR_URL:-https://harbor.ral.uksrc.org}"
+HARBOR_URL="${HARBOR_URL:-url}"
 HARBOR_USER="${HARBOR_USER:-admin}"
-GIT_REPO_URL="${GIT_REPO_URL:-git@github.com:uksrc/cloud-operations.git}"
-GIT_BRANCH="${GIT_BRANCH:-harbor-configs}"
+GIT_REPO_URL="${GIT_REPO_URL:-repo}"
+GIT_BRANCH="harbor-backup-$(date -u +'%Y-%m-%d-%H%M%S')"
 
 # Configure Git to use the mounted SSH deploy key without interactive host prompts
 export GIT_SSH_COMMAND="ssh -i ${SSH_KEY_PATH} -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
@@ -33,26 +33,18 @@ if [ ! -d ".git" ]; then
   echo "Initializing repository in $MOUNT_DIR..."
   git init
   git remote add origin "$GIT_REPO_URL"
-  git fetch origin
-else
-  echo "Updating existing repository in $MOUNT_DIR..."
-  git fetch origin
 fi
 
 git config user.name "${GIT_USER_NAME:-harbor-backup-bot}"
 git config user.email "${GIT_USER_EMAIL:-harbor-backup-bot@users.noreply.github.com}"
 
-if git show-ref --verify --quiet "refs/heads/${GIT_BRANCH}"; then
-  git checkout "$GIT_BRANCH"
-  git pull origin "$GIT_BRANCH"
-elif git show-ref --verify --quiet "refs/remotes/origin/${GIT_BRANCH}"; then
-  git checkout -b "$GIT_BRANCH" "origin/${GIT_BRANCH}"
-else
-  git checkout -b "$GIT_BRANCH"
-fi
+# 1. Start from the latest main branch
+git fetch origin main
+git checkout -B main origin/main
 
 mkdir -p "$CONFIG_DIR"
 
+# 2. Export Harbor configurations
 echo "Exporting projects..."
 curl -sf -u "${HARBOR_USER}:${HARBOR_PASSWORD}" \
   "${HARBOR_URL}/api/v2.0/projects?page_size=100" | jq '.' > "${CONFIG_DIR}/projects.json"
@@ -79,16 +71,15 @@ if git diff --staged --quiet -- "$CONFIG_DIR" ":!${CONFIG_DIR}/harbor-systeminfo
   exit 0
 fi
 
-# Create a PR branch and open a Pull Request into harbor-configs
-PR_BRANCH="harbor-backup-$(date -u +'%Y-%m-%d-%H%M%S')"
-git checkout -b "$PR_BRANCH"
+# 3. Create GIT_BRANCH from main and open a Pull Request into harbor-configs
+git checkout -b "$GIT_BRANCH"
 git commit -m "chore(harbor): update harbor config backup $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-git push origin "$PR_BRANCH"
+git push origin "$GIT_BRANCH"
 
 gh pr create \
-  --base "$GIT_BRANCH" \
-  --head "$PR_BRANCH" \
+  --base "harbor-configs" \
+  --head "$GIT_BRANCH" \
   --title "Harbor Config Backup ($(date -u +'%Y-%m-%d'))" \
   --body "Automated backup detected configuration changes outside of harbor-systeminfo.json."
 
-echo "Pull Request opened against ${GIT_BRANCH} from ${PR_BRANCH} successfully."
+echo "Pull Request opened against harbor-configs from ${GIT_BRANCH} successfully."
