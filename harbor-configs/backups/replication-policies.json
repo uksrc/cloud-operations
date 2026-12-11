@@ -1074,7 +1074,7 @@
       "name": "artefact-skao-int",
       "status": "healthy",
       "type": "docker-registry",
-      "update_time": "2026-10-14T09:30:52.664Z",
+      "update_time": "2026-12-02T07:07:41.401Z",
       "url": "https://artefact.skao.int"
     },
     "trigger": {
@@ -1123,7 +1123,7 @@
       "name": "artefact-skao-int",
       "status": "healthy",
       "type": "docker-registry",
-      "update_time": "2026-10-14T09:30:52.664Z",
+      "update_time": "2026-12-02T07:07:41.401Z",
       "url": "https://artefact.skao.int"
     },
     "trigger": {
@@ -1216,7 +1216,7 @@
       "name": "Quay.io",
       "status": "healthy",
       "type": "quay",
-      "update_time": "2026-11-12T20:27:34.791Z",
+      "update_time": "2026-12-02T07:07:41.333Z",
       "url": "https://quay.io"
     },
     "trigger": {

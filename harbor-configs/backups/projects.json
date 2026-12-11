@@ -76,7 +76,7 @@
     "owner_id": 1,
     "owner_name": "admin",
     "project_id": 63,
-    "repo_count": 19,
+    "repo_count": 21,
     "update_time": "2026-06-20T00:28:43.505Z"
   },
   {
@@ -124,29 +124,6 @@
     "project_id": 76,
     "repo_count": 9,
     "update_time": "2026-07-18T00:30:06.413Z"
-  },
-  {
-    "creation_time": "2026-03-24T13:33:49.691Z",
-    "current_user_role_id": 1,
-    "current_user_role_ids": [
-      1
-    ],
-    "cve_allowlist": {
-      "creation_time": "0001-01-01T00:00:00.000Z",
-      "id": 77,
-      "items": [],
-      "project_id": 52,
-      "update_time": "0001-01-01T00:00:00.000Z"
-    },
-    "metadata": {
-      "public": "true"
-    },
-    "name": "canfar-replication",
-    "owner_id": 1,
-    "owner_name": "admin",
-    "project_id": 52,
-    "repo_count": 23,
-    "update_time": "2026-03-24T13:33:49.691Z"
   },
   {
     "creation_time": "2026-06-20T00:32:17.543Z",
@@ -352,6 +329,27 @@
     "project_id": 61,
     "repo_count": 2,
     "update_time": "2026-06-20T00:28:43.454Z"
+  },
+  {
+    "creation_time": "2026-12-09T16:16:21.222Z",
+    "current_user_role_ids": null,
+    "cve_allowlist": {
+      "creation_time": "0001-01-01T00:00:00.000Z",
+      "id": 113,
+      "items": [],
+      "project_id": 84,
+      "update_time": "0001-01-01T00:00:00.000Z"
+    },
+    "metadata": {
+      "proxy_cache_local_on_not_found": "false",
+      "public": "true"
+    },
+    "name": "flux-argo-exporter",
+    "owner_id": 7,
+    "owner_name": "Sean_McConkey",
+    "project_id": 84,
+    "repo_count": 1,
+    "update_time": "2026-12-09T16:16:21.222Z"
   },
   {
     "creation_time": "2026-06-30T08:49:32.576Z",
@@ -682,8 +680,15 @@
       "update_time": "0001-01-01T00:00:00.000Z"
     },
     "metadata": {
+      "auto_sbom_generation": "false",
+      "auto_scan": "true",
+      "enable_content_trust": "false",
+      "enable_content_trust_cosign": "false",
+      "prevent_vul": "false",
       "proxy_cache_local_on_not_found": "false",
-      "public": "true"
+      "public": "true",
+      "reuse_sys_cve_allowlist": "true",
+      "severity": "low"
     },
     "name": "platform",
     "owner_id": 18,
@@ -691,80 +696,6 @@
     "project_id": 80,
     "repo_count": 17,
     "update_time": "2026-10-16T13:42:45.280Z"
-  },
-  {
-    "creation_time": "2026-10-23T07:35:26.192Z",
-    "current_user_role_ids": null,
-    "cve_allowlist": {
-      "creation_time": "0001-01-01T00:00:00.000Z",
-      "id": 109,
-      "items": [],
-      "project_id": 82,
-      "update_time": "0001-01-01T00:00:00.000Z"
-    },
-    "metadata": {
-      "proxy_cache_local_on_not_found": "false",
-      "public": "true"
-    },
-    "name": "platform-charts",
-    "owner_id": 7,
-    "owner_name": "Sean_McConkey",
-    "project_id": 82,
-    "repo_count": 0,
-    "update_time": "2026-10-23T07:35:26.192Z"
-  },
-  {
-    "creation_time": "2025-10-06T09:24:48.019Z",
-    "current_user_role_id": 1,
-    "current_user_role_ids": [
-      1
-    ],
-    "cve_allowlist": {
-      "creation_time": "0001-01-01T00:00:00.000Z",
-      "id": 31,
-      "items": [],
-      "project_id": 24,
-      "update_time": "0001-01-01T00:00:00.000Z"
-    },
-    "metadata": {
-      "auto_sbom_generation": "false",
-      "auto_scan": "true",
-      "enable_content_trust": "false",
-      "enable_content_trust_cosign": "false",
-      "prevent_vul": "false",
-      "public": "true",
-      "reuse_sys_cve_allowlist": "true",
-      "severity": "low"
-    },
-    "name": "prepare-data",
-    "owner_id": 1,
-    "owner_name": "admin",
-    "project_id": 24,
-    "repo_count": 0,
-    "update_time": "2025-10-06T09:24:48.019Z"
-  },
-  {
-    "creation_time": "2026-10-12T15:09:19.094Z",
-    "current_user_role_id": 1,
-    "current_user_role_ids": [
-      1
-    ],
-    "cve_allowlist": {
-      "creation_time": "0001-01-01T00:00:00.000Z",
-      "id": 103,
-      "items": [],
-      "project_id": 77,
-      "update_time": "0001-01-01T00:00:00.000Z"
-    },
-    "metadata": {
-      "public": "false"
-    },
-    "name": "production",
-    "owner_id": 1,
-    "owner_name": "admin",
-    "project_id": 77,
-    "repo_count": 0,
-    "update_time": "2026-10-12T15:09:19.094Z"
   },
   {
     "creation_time": "2025-10-23T12:06:11.546Z",

@@ -7,8 +7,18 @@
     "name": "Quay.io",
     "status": "healthy",
     "type": "quay",
-    "update_time": "2026-11-12T20:27:34.791Z",
+    "update_time": "2026-12-02T07:07:41.333Z",
     "url": "https://quay.io"
+  },
+  {
+    "creation_time": "2025-10-06T09:22:48.328Z",
+    "credential": {},
+    "id": 6,
+    "name": "artefact-skao-int",
+    "status": "healthy",
+    "type": "docker-registry",
+    "update_time": "2026-12-02T07:07:41.401Z",
+    "url": "https://artefact.skao.int"
   },
   {
     "creation_time": "2026-10-13T10:58:49.589Z",
@@ -29,16 +39,6 @@
     "type": "harbor",
     "update_time": "2026-02-20T18:04:44.349Z",
     "url": "https://harbor.srcnet.skao.int"
-  },
-  {
-    "creation_time": "2025-10-06T09:22:48.328Z",
-    "credential": {},
-    "id": 6,
-    "name": "artefact-skao-int",
-    "status": "healthy",
-    "type": "docker-registry",
-    "update_time": "2026-10-14T09:30:52.664Z",
-    "url": "https://artefact.skao.int"
   },
   {
     "creation_time": "2026-06-19T12:41:48.964Z",
