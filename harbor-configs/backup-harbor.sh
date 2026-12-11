@@ -11,9 +11,9 @@ if [ ! -f "$SSH_KEY_PATH" ]; then
   exit 1
 fi
 
-HARBOR_URL="${HARBOR_URL:-url}"
+HARBOR_URL="${HARBOR_URL:-https://harbor.ral.uksrc.org}"
 HARBOR_USER="${HARBOR_USER:-admin}"
-GIT_REPO_URL="${GIT_REPO_URL:-repo}"
+GIT_REPO_URL="${GIT_REPO_URL:-git@github.com:uksrc/cloud-operations.git}"
 GIT_BRANCH="harbor-backup-$(date -u +'%Y-%m-%d-%H%M%S')"
 
 # Configure Git to use the mounted SSH deploy key without interactive host prompts
