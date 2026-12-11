@@ -7,6 +7,7 @@ on:
 
   push:
     branches:
+      - main
       - harbor-configs
     paths:
       - 'harbor-configs/Dockerfile'
@@ -14,17 +15,12 @@ on:
       - '.github/workflows/harbor_backup_build.yaml'
 
   workflow_dispatch:
-  
-env:
-  REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}/harbor-config-backup
 
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -43,7 +39,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          images: ${{ vars.HARBOR_REGISTRY }}/harbor/harbor-backup-tool
           tags: |
             type=raw,value=latest
             type=sha,prefix=sha-
