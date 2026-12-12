@@ -21,6 +21,16 @@
     "url": "https://artefact.skao.int"
   },
   {
+    "creation_time": "2025-07-31T13:48:52.397Z",
+    "credential": {},
+    "id": 4,
+    "name": "SKA INT Gitlab Prepare Data",
+    "status": "healthy",
+    "type": "gitlab",
+    "update_time": "2026-12-11T17:32:42.138Z",
+    "url": "https://registry.gitlab.com"
+  },
+  {
     "creation_time": "2026-10-13T10:58:49.589Z",
     "credential": {},
     "id": 9,
@@ -80,15 +90,5 @@
     "type": "docker-hub",
     "update_time": "2026-10-20T10:35:30.478Z",
     "url": "https://hub.docker.com"
-  },
-  {
-    "creation_time": "2025-07-31T13:48:52.397Z",
-    "credential": {},
-    "id": 4,
-    "name": "SKA INT Gitlab Prepare Data",
-    "status": "healthy",
-    "type": "gitlab",
-    "update_time": "2026-11-12T00:17:39.669Z",
-    "url": "https://registry.gitlab.com"
   }
 ]

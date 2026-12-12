@@ -1,7 +1,7 @@
 {
   "auth_mode": "oidc_auth",
   "banner_message": "",
-  "current_time": "2026-12-11T10:28:29.216Z",
+  "current_time": "2026-12-12T03:00:03.454Z",
   "external_url": "https://harbor.ral.uksrc.org",
   "harbor_version": "v2.15.1-335c05f2",
   "has_ca_root": false,

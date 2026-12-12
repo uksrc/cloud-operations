@@ -875,6 +875,29 @@
     "update_time": "2025-08-22T09:40:17.762Z"
   },
   {
+    "creation_time": "2026-12-12T00:29:34.197Z",
+    "current_user_role_id": 1,
+    "current_user_role_ids": [
+      1
+    ],
+    "cve_allowlist": {
+      "creation_time": "0001-01-01T00:00:00.000Z",
+      "id": 114,
+      "items": [],
+      "project_id": 85,
+      "update_time": "0001-01-01T00:00:00.000Z"
+    },
+    "metadata": {
+      "public": "true"
+    },
+    "name": "ualberta-vlass",
+    "owner_id": 1,
+    "owner_name": "admin",
+    "project_id": 85,
+    "repo_count": 1,
+    "update_time": "2026-12-12T00:29:34.197Z"
+  },
+  {
     "creation_time": "2026-06-20T00:32:17.535Z",
     "current_user_role_id": 1,
     "current_user_role_ids": [
