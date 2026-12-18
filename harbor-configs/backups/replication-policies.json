@@ -1074,7 +1074,7 @@
       "name": "artefact-skao-int",
       "status": "healthy",
       "type": "docker-registry",
-      "update_time": "2026-12-15T01:12:42.250Z",
+      "update_time": "2026-12-17T20:13:48.888Z",
       "url": "https://artefact.skao.int"
     },
     "trigger": {
@@ -1123,7 +1123,7 @@
       "name": "artefact-skao-int",
       "status": "healthy",
       "type": "docker-registry",
-      "update_time": "2026-12-15T01:12:42.250Z",
+      "update_time": "2026-12-17T20:13:48.888Z",
       "url": "https://artefact.skao.int"
     },
     "trigger": {
