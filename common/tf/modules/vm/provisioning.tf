@@ -54,7 +54,7 @@ locals {
   dependency_role_files = flatten([
     for role in sort(tolist(local.dependency_roles)) : [
       for root in [local.common_roles_dir, "${local.ansible_dir}/roles"] : [
-        for f in sort(tolist(fileset("${root}/${role}", "**"))) :
+        for f in sort(tolist(try(fileset("${root}/${role}", "**"), []))) :
           [root, role, f, filemd5("${root}/${role}/${f}")]
       ]
     ]
