@@ -44,6 +44,22 @@ locals {
   manage_users_command  = "${local.ansible_base_command} \"$VM_MODULE_ANSIBLE_DIR/manage_users.yml\""
   dependencies_command  = "${local.ansible_base_command} dependencies.yml"
   add_opkssh_command    = "${local.ansible_base_command} \"$VM_MODULE_ANSIBLE_DIR/add_opkssh.yml\""
+
+  # Some dependencies_* variables:
+  #  used in dependencies_provisioner triggers if the additional_dependencies is enabled
+  dependency_roles = var.additional_dependencies ? toset(flatten([
+    for play in yamldecode(file("${local.ansible_dir}/dependencies.yml")) :
+      try(play.roles, [])
+  ])) : toset([])
+  dependency_role_files = flatten([
+    for role in sort(tolist(local.dependency_roles)) : [
+      for root in [local.common_roles_dir, "${local.ansible_dir}/roles"] : [
+        for f in sort(tolist(fileset("${root}/${role}", "**"))) :
+          [root, role, f, filemd5("${root}/${role}/${f}")]
+      ]
+    ]
+  ])
+
 }
 
 resource "null_resource" "system_update_provisioner" {
@@ -75,8 +91,7 @@ resource "null_resource" "dependencies_provisioner" {
   triggers = {
     host_instance_id = openstack_compute_instance_v2.vm.id
     playbook_hash    = filemd5("${local.ansible_dir}/dependencies.yml")
-    role_hash        = md5(join("", [for f in fileset("${local.ansible_dir}/roles", "**") : filemd5("${local.ansible_dir}/roles/${f}")]))
-
+    role_hash        = md5(jsonencode(local.dependency_role_files))
     provisioner_command_hash = md5("${local.dependencies_command}${jsonencode(local.ansible_environment)}")
   }
 
