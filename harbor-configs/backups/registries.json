@@ -1,15 +1,5 @@
 [
   {
-    "creation_time": "2025-07-31T13:48:52.397Z",
-    "credential": {},
-    "id": 4,
-    "name": "SKA INT Gitlab Prepare Data",
-    "status": "healthy",
-    "type": "gitlab",
-    "update_time": "2026-12-11T17:32:42.138Z",
-    "url": "https://registry.gitlab.com"
-  },
-  {
     "creation_time": "2026-10-13T10:58:49.589Z",
     "credential": {},
     "id": 9,
@@ -59,6 +49,16 @@
     "type": "harbor",
     "update_time": "2026-06-22T20:27:24.183Z",
     "url": "https://images.canfar.net"
+  },
+  {
+    "creation_time": "2025-07-31T13:48:52.397Z",
+    "credential": {},
+    "id": 4,
+    "name": "SKA INT Gitlab Prepare Data",
+    "status": "healthy",
+    "type": "gitlab",
+    "update_time": "2026-12-21T10:54:32.445Z",
+    "url": "https://registry.gitlab.com"
   },
   {
     "creation_time": "2025-07-28T10:30:51.675Z",
