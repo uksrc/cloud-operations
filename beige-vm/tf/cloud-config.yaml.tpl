@@ -12,7 +12,7 @@ users:
     primary_group: ${primary_user}
     sudo: ALL=(ALL) NOPASSWD:ALL
     shell: /bin/bash
-    groups: users, admin, wheel
+    groups: users, adm, wheel
     lock_passwd: false
     ssh_authorized_keys:
       - ${primary_key}
