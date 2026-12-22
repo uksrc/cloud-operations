@@ -31,9 +31,9 @@
 
 4. Modify your .ssh/config file using `nano ~/.ssh/config` and insert the below - Please note to change "your-username" to your SKAIAM username:
 
-        Host mango
+        Host [your-deployment]
         User your-username
-        Hostname 130.246.214.241
+        Hostname [floating-ip-or-hostname]
         IdentityAgent "~/.ssh/id_ecdsa"
         ForwardAgent yes
 
