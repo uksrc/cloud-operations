@@ -1,5 +1,5 @@
 ---
-- name: Install mango-vm deployment stack prerequisites
+- name: Install beige-vm deployment stack prerequisites
   hosts: all
   become: yes
   vars_files:

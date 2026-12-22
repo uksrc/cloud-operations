@@ -73,6 +73,7 @@ module "vm" {
   subnet_cidr             = each.value.subnet_cidr
   ansible_dir             = var.ansible_dir
   ansible_use_floating_ip = each.value.ansible_use_floating_ip
+  additional_dependencies = true
 }
 
 resource "openstack_networking_secgroup_rule_v2" "beige_service" {
