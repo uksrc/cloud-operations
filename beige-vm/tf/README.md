@@ -27,8 +27,7 @@ also permit and listen on those ports.
 
 ## Configure clouds
 
-Copy [clouds.auto.tfvars.example](clouds.auto.tfvars.example) to
-`clouds.auto.tfvars`. Add one object to `clouds` for each desired VM, and
+Ensure the `clouds.auto.tfvars` is correct. Add one object to `clouds` for each desired VM, and
 replace its example values with the `clouds.yaml` entry name and the actual
 image, flavour, network, subnet CIDR, available fixed IP, and existing
 floating IP for that cloud. Remove the example second cloud if it is not

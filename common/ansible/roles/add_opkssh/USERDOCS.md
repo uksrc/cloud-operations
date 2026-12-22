@@ -45,4 +45,4 @@
 
 6. Finally, to access the virtual machine, run:
 
-        ssh mango
+        ssh [your-deployment]
