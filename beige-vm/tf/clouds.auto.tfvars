@@ -18,6 +18,7 @@ clouds = [
     subnet_cidr  = "192.168.100.0/24"
     fixed_ip     = "192.168.100.100"
     floating_ip  = "128.232.226.176"
+    enabled      = false
     ansible_use_floating_ip = true
   },
 ]
