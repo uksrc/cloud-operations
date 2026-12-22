@@ -122,7 +122,7 @@ resource "openstack_compute_instance_v2" "vm" {
   flavor_id = data.openstack_compute_flavor_v2.vm_flavour.flavor_id
   key_pair  = openstack_compute_keypair_v2.vm_user_primary_key.name
 
-  user_data = templatefile("cloud-config.yaml.tpl", {
+  user_data = templatefile("${path.root}/cloud-config.yaml.tpl", {
     primary_user = var.primary_user
     primary_key  = var.primary_user_ssh_key
   })
