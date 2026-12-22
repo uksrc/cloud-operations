@@ -5,7 +5,7 @@ This configuration deploys one Beige VM per enabled OpenStack cloud in the
 [VM module](../../common/tf/modules/vm/README.md) and Ansible setup.
 
 Each Beige VM's OpenStack security group allows public IPv4 TCP ingress on
-ports 9617 and 9618, in addition to SSH. Host firewalls and applications must
+ports 80, 443, 9617 and 9618, in addition to SSH. Host firewalls and applications must
 also permit and listen on those ports.
 
 ## Prerequisites

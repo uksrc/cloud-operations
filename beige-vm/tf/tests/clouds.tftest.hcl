@@ -54,6 +54,26 @@ run "all_clouds" {
     ])
     error_message = "Every enabled cloud must allow public IPv4 TCP ports 9617 and 9618."
   }
+
+  assert {
+    condition = length(openstack_networking_secgroup_rule_v2.http) == 2 && alltrue([
+      for name, rule in openstack_networking_secgroup_rule_v2.http :
+      contains(keys(module.vm), name) && rule.security_group_id == module.vm[name].security_group_id &&
+      rule.direction == "ingress" && rule.ethertype == "IPv4" && rule.protocol == "tcp" &&
+      rule.port_range_min == 80 && rule.port_range_max == 80 && rule.remote_ip_prefix == "0.0.0.0/0"
+    ])
+    error_message = "Every enabled cloud must allow public IPv4 TCP port 80 on its VM security group."
+  }
+
+  assert {
+    condition = length(openstack_networking_secgroup_rule_v2.https) == 2 && alltrue([
+      for name, rule in openstack_networking_secgroup_rule_v2.https :
+      contains(keys(module.vm), name) && rule.security_group_id == module.vm[name].security_group_id &&
+      rule.direction == "ingress" && rule.ethertype == "IPv4" && rule.protocol == "tcp" &&
+      rule.port_range_min == 443 && rule.port_range_max == 443 && rule.remote_ip_prefix == "0.0.0.0/0"
+    ])
+    error_message = "Every enabled cloud must allow public IPv4 TCP port 443 on its VM security group."
+  }
 }
 
 run "retire_cloud" {
@@ -76,8 +96,10 @@ run "retire_cloud" {
   }
 
   assert {
-    condition     = length(module.vm) == 0 && length(openstack_networking_secgroup_rule_v2.beige_service) == 0
-    error_message = "A disabled cloud should retain its provider without a VM or service rule."
+    condition = length(module.vm) == 0 && length(openstack_networking_secgroup_rule_v2.beige_service) == 0 && (
+      length(openstack_networking_secgroup_rule_v2.http) == 0 && length(openstack_networking_secgroup_rule_v2.https) == 0
+    )
+    error_message = "A disabled cloud should retain its provider without a VM or ingress rules."
   }
 }
 
