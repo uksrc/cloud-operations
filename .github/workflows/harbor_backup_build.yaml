@@ -2,16 +2,16 @@ name: Build and Publish Harbor Config Backup Image
 
 on:
   schedule:
-  # Run at 2:00 AM UTC every Sunday
-   - cron: '0 2 * * 0'
+    # Run at 2:00 AM UTC every Sunday
+    - cron: "0 2 * * 0"
 
   push:
     branches:
-      - main
+      - pog-209-harbor-backup
     paths:
-      - 'harbor-configs/Dockerfile'
-      - 'harbor-configs/backup-harbor.sh'
-      - '.github/workflows/harbor_backup_build.yaml'
+      - "harbor-configs/Dockerfile"
+      - "harbor-configs/backup-harbor.sh"
+      - ".github/workflows/harbor_backup_build.yaml"
 
   workflow_dispatch:
 
@@ -50,8 +50,8 @@ jobs:
           file: ./harbor-configs/Dockerfile
           push: true
           tags: |
-                      ${{ vars.HARBOR_REGISTRY }}/harbor/harbor-backup-tool:${{ github.sha }}
-                      ${{ vars.HARBOR_REGISTRY  }}/harbor/harbor-backup-tool:latest
+            ${{ vars.HARBOR_REGISTRY }}/harbor/harbor-backup-tool:${{ github.sha }}
+            ${{ vars.HARBOR_REGISTRY  }}/harbor/harbor-backup-tool:latest
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
