@@ -33,6 +33,7 @@ in Terraform variables.
 
 | Name                      | Type   | Default                    | Description                                                                                                                                                   |
 | ------------------------- | ------ | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `deployment_name`         | string | Required                   | The name of the deployment - to distinguish it from others - e.g. 'mango', 'onyx', 'beige'                                                                    |
 | `image_name`              | string | `ubuntu-noble-24.04-nogui` | OpenStack image name; the most recent matching image is used.                                                                                                 |
 | `flavour`                 | string | `l3.nano`                  | OpenStack compute flavour name.                                                                                                                               |
 | `network`                 | string | `UKSRC-Network`            | OpenStack network name.                                                                                                                                       |
@@ -43,7 +44,7 @@ in Terraform variables.
 | `floating_ip`             | string | Required                   | Existing floating IP address to associate with the VM port.                                                                                                   |
 | `additional_dependencies` | bool   | `false`                    | Whether to run the optional dependency provisioning step.                                                                                                     |
 | `ansible_dir`             | string | `null`                     | Caller Ansible directory; defaults to `../ansible` relative to the root Terraform module. Relative overrides are resolved from Terraform's working directory. |
-| `ansible_use_floating_ip` | bool   | `false`                    | Connect Ansible to the floating IP rather than the instance's internal address. |
+| `ansible_use_floating_ip` | bool   | `false`                    | Connect Ansible to the floating IP rather than the instance's internal address.                                                                               |
 
 The module also reads `cloud-config.yaml.tpl` from Terraform's working
 directory, passing it `primary_user` and `primary_key`.
