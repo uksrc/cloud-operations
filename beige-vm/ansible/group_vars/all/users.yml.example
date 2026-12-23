@@ -6,7 +6,7 @@
 #
 # Additional users to create on the system (excluding primary user)
 # The primary user is already created by cloud-init during VM provisioning
-# and is defined in tf/host_users.auto.tfvars
+# and is defined in tf/host_user.auto.tfvars
 #
 # Users are tracked via the 'ansible-added' group. If you remove a user, you will
 # need to manually remove them from the host; including `/etc/sudoers.d/` file.
