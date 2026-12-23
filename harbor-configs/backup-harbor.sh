@@ -41,7 +41,7 @@ git config user.email "${GIT_USER_EMAIL:-harbor-backup-bot@users.noreply.github.
 
 # 1. Start from the long lived branch
 git fetch
-git checkout $LONG_LIVED_BRANCH
+git checkout $LONG_LIVED_BRANCH --
 
 mkdir -p "$CONFIG_DIR"
 
