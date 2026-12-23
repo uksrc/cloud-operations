@@ -141,13 +141,35 @@
 - name: Pin Docker daemon MTU when the host MTU is below the threshold
   when: _deployment_stack_host_mtu < deployment_stack_docker_mtu_threshold | int
   block:
-    - name: Write /etc/docker/daemon.json with matching MTU
-      ansible.builtin.template:
-        src: daemon.json.j2
+    - name: Check for existing Docker daemon configuration
+      ansible.builtin.stat:
+        path: "{{ deployment_stack_docker_daemon_config_path }}"
+      register: daemon_config_file
+
+    - name: Read existing configuration
+      ansible.builtin.slurp:
+        src: "{{ deployment_stack_docker_daemon_config_path }}"
+      register: daemon_config_raw
+      when: daemon_config_file.stat.exists
+
+    - name: Parse existing configuration
+      ansible.builtin.set_fact:
+        daemon_config: >-
+          {{ (daemon_config_raw.content | b64decode | from_json)
+             if daemon_config_file.stat.exists else {} }}
+
+    - name: Require a JSON object
+      ansible.builtin.assert:
+        that: daemon_config is mapping
+
+    - name: Merge the MTU into Docker daemon configuration
+      ansible.builtin.copy:
         dest: "{{ deployment_stack_docker_daemon_config_path }}"
         owner: root
         group: root
         mode: "0644"
+        content: "{{ daemon_config | combine({'mtu': _deployment_stack_host_mtu | int}) | to_nice_json }}\n"
+        validate: "dockerd --validate --config-file %s"
       notify: restart docker
 
 - name: Note the space available to Docker's data-root
