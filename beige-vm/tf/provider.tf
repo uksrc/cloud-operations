@@ -2,7 +2,7 @@ terraform {
   required_version = ">=1.12.0"
   required_providers {
     openstack = {
-      source  = "hashicorp/openstack"
+      source  = "terraform-provider-openstack/openstack"
       version = "~> 3.4"
     }
   }
