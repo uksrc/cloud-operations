@@ -81,5 +81,5 @@
     marker: "# {mark} ANSIBLE MANAGED BLOCK"
     block: |
       # Allow connections from internal network
-      host    all             all             {{ network_cidr }}               md5
+      host    all             all             {{ subnet_cidr }}               md5
   notify: restart postgresql
