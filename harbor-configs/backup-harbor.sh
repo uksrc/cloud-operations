@@ -14,10 +14,11 @@ fi
 HARBOR_URL="${HARBOR_URL:-https://harbor.ral.uksrc.org}"
 HARBOR_USER="${HARBOR_USER:-admin}"
 GIT_REPO_URL="${GIT_REPO_URL:-git@github.com:uksrc/cloud-operations.git}"
-GIT_BRANCH="harbor-backup-$(date -u +'%Y-%m-%d-%H%M%S')"
+PR_BRANCH="harbor-backup-$(date -u +'%Y-%m-%d-%H%M%S')"
+LONG_LIVED_BRANCH="harbor-configs"
 
 # Configure Git to use the mounted SSH deploy key without interactive host prompts
-export GIT_SSH_COMMAND="ssh -i ${SSH_KEY_PATH} -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
+export GIT_SSH_COMMAND="ssh -i ${SSH_KEY_PATH} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
 
 # Base directory (Defaults to /tmp in K8s/Docker, allows terminal/env override)
 MOUNT_DIR="${MOUNT_DIR:-/tmp/harbor-backup-repo}"
@@ -38,9 +39,9 @@ fi
 git config user.name "${GIT_USER_NAME:-harbor-backup-bot}"
 git config user.email "${GIT_USER_EMAIL:-harbor-backup-bot@users.noreply.github.com}"
 
-# 1. Start from the latest main branch
-git fetch origin main
-git checkout -B main origin/main
+# 1. Start from the long lived branch
+git fetch
+git checkout $LONG_LIVED_BRANCH
 
 mkdir -p "$CONFIG_DIR"
 
@@ -71,15 +72,15 @@ if git diff --staged --quiet -- "$CONFIG_DIR" ":!${CONFIG_DIR}/harbor-systeminfo
   exit 0
 fi
 
-# 3. Create GIT_BRANCH from main and open a Pull Request into harbor-configs
-git checkout -b "$GIT_BRANCH"
+# 3. Create PR_BRANCH from main and open a Pull Request into harbor-configs
+git checkout -b "$PR_BRANCH"
 git commit -m "chore(harbor): update harbor config backup $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-git push origin "$GIT_BRANCH"
+git push origin "$PR_BRANCH"
 
 gh pr create \
-  --base "harbor-configs" \
-  --head "$GIT_BRANCH" \
+  --base "$LONG_LIVED_BRANCH" \
+  --head "$PR_BRANCH" \
   --title "Harbor Config Backup ($(date -u +'%Y-%m-%d'))" \
   --body "Automated backup detected configuration changes outside of harbor-systeminfo.json."
 
-echo "Pull Request opened against harbor-configs from ${GIT_BRANCH} successfully."
+echo "Pull Request opened against ${LONG_LIVED_BRANCH} from ${PR_BRANCH} successfully."
