@@ -31,16 +31,6 @@
     "url": "https://harbor.srcnet.skao.int"
   },
   {
-    "creation_time": "2025-10-06T09:22:48.328Z",
-    "credential": {},
-    "id": 6,
-    "name": "artefact-skao-int",
-    "status": "healthy",
-    "type": "docker-registry",
-    "update_time": "2026-12-17T20:13:48.888Z",
-    "url": "https://artefact.skao.int"
-  },
-  {
     "creation_time": "2026-06-19T12:41:48.964Z",
     "credential": {},
     "id": 7,
@@ -51,13 +41,23 @@
     "url": "https://images.canfar.net"
   },
   {
+    "creation_time": "2025-10-06T09:22:48.328Z",
+    "credential": {},
+    "id": 6,
+    "name": "artefact-skao-int",
+    "status": "healthy",
+    "type": "docker-registry",
+    "update_time": "2026-12-22T18:34:38.252Z",
+    "url": "https://artefact.skao.int"
+  },
+  {
     "creation_time": "2025-07-31T13:48:52.397Z",
     "credential": {},
     "id": 4,
     "name": "SKA INT Gitlab Prepare Data",
     "status": "healthy",
     "type": "gitlab",
-    "update_time": "2026-12-21T10:54:32.445Z",
+    "update_time": "2026-12-22T19:09:40.558Z",
     "url": "https://registry.gitlab.com"
   },
   {
